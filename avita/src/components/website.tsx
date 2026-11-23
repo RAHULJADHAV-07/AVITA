@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { ArrowUpRight, ArrowDown, ArrowLeft, Play, Pause, Menu, Phone, Mail, Globe, Asterisk, Plus, Check, MessageCircle, MapPin } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowLeft, Play, Pause, Menu, Phone, Mail, Globe, Asterisk, Plus, Check, MessageCircle, MapPin, Star } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose, SheetDescription } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Atmosphere, useScrollMotion } from "@/components/motion";
@@ -107,7 +107,7 @@ function Header() {
             </SheetClose>)}</nav>
             <div className="menu-footer">
               <SheetClose asChild><a href="#contact" className="button" onClick={() => { destination.current = "contact"; }}>Start a project<span className="button-icon"><ArrowUpRight size={18} /></span></a></SheetClose>
-              <p className="menu-contact"><a href="mailto:contact@avitatechnologies.com">contact@avitatechnologies.com</a><a href="tel:+919130153071">+91 91301 53071</a></p>
+              <p className="menu-contact"><a href="mailto:avita.technologies2507@gmail.com">avita.technologies2507@gmail.com</a><a href="tel:+919130153071">+91 91301 53071</a></p>
             </div>
           </SheetContent>
         </Sheet>
@@ -373,7 +373,7 @@ function FounderList() {
                 <div className="fp-cta">
                   <p>Have a project in mind?<br /><em>Let’s build it together.</em></p>
                   <div><DialogClose asChild><a className="button" href="#contact">Work with {first}<ArrowUpRight size={18} /></a></DialogClose>
-                    <a className="fp-mail" href="mailto:contact@avitatechnologies.com" aria-label={`Email ${first}`}><Mail size={18} /></a></div>
+                    <a className="fp-mail" href="mailto:avita.technologies2507@gmail.com" aria-label={`Email ${first}`}><Mail size={18} /></a></div>
                 </div>
               </div>
             </div>
@@ -545,9 +545,10 @@ function Contact({ selectedService }: { selectedService: string }) {
       <h2 id="contact-title">Got a <span className="serif-word">what if?</span><br />Let’s make it real.</h2>
       <p className="contact-lead">Good things start with a conversation. A project, a possibility, or a quick hello. We’d love to hear what’s on your mind.</p>
       <address className="contact-cards">
-        <a className="contact-card" href="mailto:contact@avitatechnologies.com"><span className="contact-icon"><Mail size={18} /></span><span><small>DROP US A LINE</small><strong>contact@avitatechnologies.com</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
-        <a className="contact-card" href="https://www.google.com/maps/search/?api=1&query=Plot+No+49+Manish+Nagar+Andheri+West+Mumbai+400053" target="_blank" rel="noreferrer"><span className="contact-icon"><MapPin size={18} /></span><span><small>VISIT US</small><strong>Plot No. 49, Manish Nagar, Andheri West, Mumbai 400053</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a className="contact-card" href="mailto:avita.technologies2507@gmail.com"><span className="contact-icon"><Mail size={18} /></span><span><small>DROP US A LINE</small><strong>avita.technologies2507@gmail.com</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a className="contact-card" href="https://maps.app.goo.gl/WUybBGkcnzuuiQo86" target="_blank" rel="noreferrer"><span className="contact-icon"><MapPin size={18} /></span><span><small>VISIT US</small><strong>Plot No. 49, Manish Nagar, Andheri West, Mumbai 400053</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
         <div className="contact-card"><span className="contact-icon"><Phone size={18} /></span><span><small>LET’S TALK</small><strong><a href="tel:+919130153071">+91 91301 53071</a></strong></span></div>
+        <a className="contact-card contact-card-review" href="https://maps.app.goo.gl/WUybBGkcnzuuiQo86" target="_blank" rel="noreferrer"><span className="contact-icon"><Star size={18} /></span><span><small>WORKED WITH US?</small><strong>Leave us a review on Google</strong><span className="review-stars" aria-hidden="true">★★★★★</span></span><ArrowUpRight size={18} aria-hidden="true" /></a>
       </address>
     </div>
     <form className="contact-form contact-panel reveal" onSubmit={submit}><div className="contact-panel-head"><h3>Tell us about your idea.</h3><Asterisk className="contact-star" size={48} strokeWidth={1.4} aria-hidden="true" /></div><div className="form-top-row"><label htmlFor="contact-name">Your Name<input id="contact-name" name="name" placeholder="Full name" autoComplete="name" required maxLength={120} /></label><label htmlFor="contact-email">Your Email<input id="contact-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" required maxLength={254} /></label></div><label htmlFor="contact-subject">Subject<input id="contact-subject" name="subject" placeholder="e.g. A new website for my business" required maxLength={160} /></label><div className="form-field"><label htmlFor="contact-brief">Project Brief</label><textarea id="contact-brief" name="brief" placeholder="What would you like to build?" value={brief} onChange={event => setBrief(event.target.value)} required rows={3} maxLength={6000} /></div><div className="form-bottom"><p className="form-note">Your idea. Our next conversation.<br />Opens WhatsApp with your message ready to send.</p><button type="submit" className="button">Send on WhatsApp<span className="button-icon"><MessageCircle size={21} /></span></button></div>{status && <p className="form-status" role="status">{status}</p>}</form>
@@ -571,10 +572,10 @@ function Footer() {
       <div className="footer-capabilities"><p className="footer-title"><a href="/services/">SERVICES</a></p><ul>{footerServices.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></div>
       <div className="footer-work"><p className="footer-title">SELECTED WORK</p><ul><li><a href="#work">Jaikvin Global</a></li>{footerWork.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={13} aria-hidden="true" /></a></li>)}</ul></div>
       <div className="footer-contact"><p className="footer-title">CONTACT</p><ul>
-        <li><a href="mailto:contact@avitatechnologies.com"><Mail className="footer-ico" size={17} aria-hidden="true" /><span>contact@avitatechnologies.com</span></a></li>
+        <li><a href="mailto:avita.technologies2507@gmail.com"><Mail className="footer-ico" size={17} aria-hidden="true" /><span>avita.technologies2507@gmail.com</span></a></li>
         <li><a href="tel:+919130153071"><Phone className="footer-ico" size={17} aria-hidden="true" /><span>+91 91301 53071</span></a></li>
         <li><a href="https://wa.me/919130153071" target="_blank" rel="noreferrer"><MessageCircle className="footer-ico" size={17} aria-hidden="true" /><span>WhatsApp</span><ArrowUpRight size={13} aria-hidden="true" /></a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&query=Plot+No+49+Manish+Nagar+Andheri+West+Mumbai+400053" target="_blank" rel="noreferrer" className="footer-address"><MapPin className="footer-ico" size={17} aria-hidden="true" /><span>Plot No. 49, Manish Nagar,<br />Andheri West, Mumbai 400053</span></a></li>
+        <li><a href="https://maps.app.goo.gl/WUybBGkcnzuuiQo86" target="_blank" rel="noreferrer" className="footer-address"><MapPin className="footer-ico" size={17} aria-hidden="true" /><span>Plot No. 49, Manish Nagar,<br />Andheri West, Mumbai 400053</span></a></li>
       </ul></div>
     </div>
     <div className="footer-bottom"><p>© 2026 AVITA TECHNOLOGIES · RDJ &amp; SMK<span className="footer-version">v{__APP_VERSION__}</span></p><p>IDEAS. ENGINEERING. REAL IMPACT.</p><a className="back-top" href="#home">Back to top<span><ArrowUpRight size={18} aria-hidden="true" /></span></a></div>

@@ -821,6 +821,7 @@ a.contact-card:hover { background: #ffffff55; transform: translateX(6px); }
 .contact-card strong { display: block; margin-top: 3px; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .contact-card strong a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .contact-card > svg:last-child { flex-shrink: 0; margin-left: auto; }
+.contact-card .review-stars { display: block; margin-top: 2px; font-size: 12px; letter-spacing: 2px; color: #f5b301; }
 .contact-panel { padding: clamp(24px, 2.4vw, 44px); border-radius: 28px; background: var(--paper); box-shadow: 0 40px 90px -40px #2d1b5c80; }
 .contact-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .contact-star { flex-shrink: 0; width: 44px; height: 44px; color: #8264c6; animation: orbit-spin 36s linear infinite; }
