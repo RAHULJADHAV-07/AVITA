@@ -37,6 +37,6 @@ Navigation collapses into a sheet below 960px. The hero stacks below 700px; prod
 - `public/artwork/`: hero sculpture and studio image (the only images the site uses).
 - `public/fonts/`: local typefaces and their OFL licenses.
 
-Service links add the selected capability to the contact brief without deleting existing text. The form validates inputs and opens an email draft; the user sends it from their email application. Supplied founders and contact destinations are preserved. Product explorations are explicitly presented as concepts, without invented clients or project results.
+Service links add the selected capability to the contact brief without deleting existing text. The form asks how the visitor found the studio, validates inputs and opens WhatsApp with the message ready to send. Each submission is also appended to a Google Sheet through the Apps Script web app in `google-apps-script/Code.gs`; paste its deployment URL into `SHEET_ENDPOINT` in `src/components/website.tsx` to turn this on. Supplied founders and contact destinations are preserved. Product explorations are explicitly presented as concepts, without invented clients or project results.
 
 This is a local website project. No external deployment or publication has been performed.

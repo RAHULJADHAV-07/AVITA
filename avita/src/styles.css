@@ -346,6 +346,21 @@ html[data-motion=off] .studio-banner > img { scale: 1; transition: none; }
 .contact-form .form-field { display: flex; flex-direction: column; gap: 12px; }
 .contact-form input, .contact-form textarea { width: 100%; border: 0; border-bottom: 1px solid #14141745; background: transparent; border-radius: 0; padding: 10px 0 16px; font-size: 16px; font-weight: 400; color: var(--ink); }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #6e568a; }
+.form-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border: 0; border-bottom: 1px solid #14141726; background: transparent; border-radius: 0; padding: 10px 0 16px; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .25s; }
+.form-select-trigger[data-placeholder] { color: #8a8096; }
+.form-select-trigger:hover, .form-select-trigger:focus-visible, .form-select-trigger[data-state=open] { outline: none; border-bottom-color: #8264c6; }
+.form-select-trigger[aria-invalid] { border-bottom-color: #c2414b; }
+.form-select-icon { display: grid; place-items: center; color: #8264c6; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.form-select-trigger[data-state=open] .form-select-icon { transform: rotate(180deg); }
+.form-error { margin-top: -4px; font-size: 12px; color: #c2414b; }
+.form-select-menu { z-index: 90; width: var(--radix-select-trigger-width); max-height: min(400px, var(--radix-select-content-available-height)); overflow: hidden; padding: 6px; background: #fbfaf7; color: var(--ink); color-scheme: light; border: 1px solid #14141714; border-radius: 14px; box-shadow: 0 28px 56px -20px #1414175c, 0 2px 8px #1414170f; font-family: Manrope, sans-serif; animation: select-in .22s cubic-bezier(.16, 1, .3, 1); }
+.form-select-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 9px; font-size: 15px; line-height: 1.4; cursor: pointer; outline: none; user-select: none; transition: background .15s, color .15s; }
+.form-select-item[data-highlighted] { background: #ece6fb; color: #3d2a66; }
+.form-select-item[data-state=checked] { font-weight: 600; }
+.form-select-check { display: grid; place-items: center; color: #8264c6; }
+@keyframes select-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+html[data-motion=off] .form-select-menu { animation: none; }
+.form-trap { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
 .contact-form textarea { resize: vertical; min-height: 114px; max-height: 320px; line-height: 1.7; }
 .form-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 10px; }
 .form-note { font-size: 10px; line-height: 1.8; color: #655078; }
