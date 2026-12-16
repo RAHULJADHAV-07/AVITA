@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { ArrowUpRight, ArrowDown, ArrowLeft, Play, Pause, Menu, Phone, Mail, Globe, Asterisk, Plus, Check, MessageCircle, MapPin, Star } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowLeft, Play, Pause, Menu, Phone, Mail, Globe, Asterisk, Plus, Check, MessageCircle, MapPin, Star, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose, SheetDescription } from "@/components/ui/sheet";
+import { Select } from "radix-ui";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Atmosphere, useScrollMotion } from "@/components/motion";
 import { Services } from "@/components/services";
@@ -310,14 +311,14 @@ function AppPhone({ app, screen = 0, className = "" }: { app: AppInfo; screen?: 
 type ProfileEntry = { tag: string; title: string; org: string };
 type Founder = { initials: string; name: string; role: string; photo?: string; about: string; career: ProfileEntry[]; education: ProfileEntry[] };
 const sharedCareer: ProfileEntry[] = [
-  { tag: "Current", title: "Cofounder", org: "AVITA Technologies" },
+  { tag: "Current", title: "Founder", org: "AVITA Technologies" },
   { tag: "Current", title: "Software Developer", org: "Samraj Music Right Management" },
   { tag: "Internship", title: "Software Developer Intern", org: "Googoonalo" },
 ];
 const degree: ProfileEntry = { tag: "Degree", title: "Bachelor of Engineering, Information Technology", org: "Vasantdada Patil Pratishthan's College of Engineering and Visual Arts" };
 const founders: Founder[] = [
-  { initials: "SMK", name: "Swatantra Mahavir Kashiwal", role: "Cofounder · Software Developer", photo: "/team/swatantra.webp", about: "Swatantra shapes how our products work and feel, then builds them end to end, from interface to infrastructure.", career: sharedCareer, education: [degree] },
-  { initials: "RDJ", name: "Rahul Devsingh Jadhav", role: "Cofounder · Software Developer", photo: "/team/rahul.webp", about: "Rahul turns ideas into working products, from the first screen to the last line of backend code.", career: sharedCareer, education: [degree, { tag: "Training", title: "Full Stack Web Development", org: "LivetechINDIA" }] },
+  { initials: "SMK", name: "Swatantra Mahavir Kashiwal", role: "Founder · Software Developer", photo: "/team/swatantra.webp", about: "Swatantra shapes how our products work and feel, then builds them end to end, from interface to infrastructure.", career: sharedCareer, education: [degree] },
+  { initials: "RDJ", name: "Rahul Devsingh Jadhav", role: "Founder · Software Developer", photo: "/team/rahul.webp", about: "Rahul turns ideas into working products, from the first screen to the last line of backend code.", career: sharedCareer, education: [degree, { tag: "Training", title: "Full Stack Web Development", org: "LivetechINDIA" }] },
 ];
 function FounderAvatar({ founder, className }: { founder: Founder; className: string }) {
   const [failed, setFailed] = useState(!founder.photo);
@@ -341,7 +342,7 @@ function FounderList() {
   const [first, ...rest] = founder ? founder.name.split(" ") : [""];
   return <>
     <ul className="founder-list">{founders.map((item, index) => <li className="founder" key={item.initials}>
-      <FounderAvatar founder={item} className="founder-photo" /><div><p className="founder-role">COFOUNDER</p><h4>{item.name}</h4><span className="founder-more" aria-hidden="true">View profile<ArrowUpRight size={12} /></span></div><span className="founder-go" aria-hidden="true"><ArrowUpRight size={16} /></span>
+      <FounderAvatar founder={item} className="founder-photo" /><div><p className="founder-role">FOUNDER</p><h4>{item.name}</h4><span className="founder-more" aria-hidden="true">View profile<ArrowUpRight size={12} /></span></div><span className="founder-go" aria-hidden="true"><ArrowUpRight size={16} /></span>
       <button type="button" className="founder-open" aria-label={`View profile of ${item.name}`} onClick={() => setOpen(index)} />
     </li>)}</ul>
     <Dialog open={founder !== null} onOpenChange={value => !value && setOpen(null)}>
@@ -361,7 +362,7 @@ function FounderList() {
           </aside>
           <article className="fp-content">
             <header className="fp-intro">
-              <p className="eyebrow fp-eyebrow">COFOUNDER · AVITA TECHNOLOGIES</p>
+              <p className="eyebrow fp-eyebrow">FOUNDER · AVITA TECHNOLOGIES</p>
               <DialogTitle className="fp-name">{first} <em>{rest.join(" ")}</em></DialogTitle>
               <p className="fp-role">{founder.role}</p>
               <DialogDescription className="fp-lead">{founder.about}</DialogDescription>
@@ -528,14 +529,33 @@ function Projects() {
 function Process() {
   return <section className="process-section" aria-labelledby="process-title"><div className="container"><div className="process-heading"><p className="eyebrow">NO MYSTERY. JUST GOOD WORK.</p><h2 id="process-title">The way forward.</h2></div><div className="process-grid">{[["Think", "Get curious. Ask better questions. Understand what really matters."], ["Build", "Connect thoughtful design with engineering that goes the distance."], ["Refine", "Test the details. Learn from people. Make a good thing better."]].map(([title, text], index) => <article className="reveal" key={title}><span className="process-number">0{index + 1}</span><h3>{title}<ArrowUpRight size={25} /></h3><p>{text}</p></article>)}</div></div></section>;
 }
+// Google Apps Script web app that appends each enquiry to the Google Sheet.
+// Paste the "/exec" URL from Deploy > Manage deployments here (see google-apps-script/Code.gs).
+// While it is empty, the form still works and only opens WhatsApp.
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxRAsLyxBYnseioDi-Blr2_d2Q8rhYTQA-IG7Ae4yhYsjPI9-s6IpNaLFNwMjiFqAgd/exec";
+const referralSources = ["Google search", "Google Maps", "Instagram", "LinkedIn", "WhatsApp", "Friend or colleague", "Saw a project we built", "Other"];
+function logEnquiry(fields: Record<string, string>) {
+  if (!SHEET_ENDPOINT) return;
+  const body = new URLSearchParams(fields);
+  // sendBeacon survives the page navigating away to WhatsApp; fetch is the fallback.
+  if (navigator.sendBeacon?.(SHEET_ENDPOINT, body)) return;
+  fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
+}
 function Contact({ selectedService }: { selectedService: string }) {
   const [brief, setBrief] = useState("");
   const [status, setStatus] = useState("");
+  const [source, setSource] = useState("");
+  const [sourceError, setSourceError] = useState(false);
+  const sourceTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (selectedService) setBrief(value => value ? `${value}\n\nInterested in: ${selectedService}` : `Interested in: ${selectedService}\n`); }, [selectedService]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const data = new FormData(event.currentTarget);
+    // The custom dropdown has no native validation, so check it here.
+    if (!source) { setSourceError(true); sourceTrigger.current?.focus(); return; }
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    logEnquiry({ name: field("name"), email: field("email"), subject: field("subject"), source, brief: field("brief"), page: window.location.href, website: field("website") });
     // Sends the enquiry as a ready-to-send WhatsApp message to the studio number.
-    const text = `Hi AVITA Technologies,\n\n*Subject:* ${data.get("subject")}\n*Name:* ${data.get("name")}\n*Email:* ${data.get("email")}\n\n*Project brief:*\n${data.get("brief")}`;
+    const text = `Hi AVITA Technologies,\n\n*Subject:* ${data.get("subject")}\n*Name:* ${data.get("name")}\n*Email:* ${data.get("email")}\n*Found you via:* ${source}\n\n*Project brief:*\n${data.get("brief")}`;
     const url = `https://wa.me/919130153071?text=${encodeURIComponent(text)}`;
     if (!window.open(url, "_blank", "noopener")) window.location.href = url;
     setStatus("WhatsApp is opening with your message. Just press send.");
@@ -551,7 +571,12 @@ function Contact({ selectedService }: { selectedService: string }) {
         <a className="contact-card contact-card-review" href="https://maps.app.goo.gl/WUybBGkcnzuuiQo86" target="_blank" rel="noreferrer"><span className="contact-icon"><Star size={18} /></span><span><small>WORKED WITH US?</small><strong>Leave us a review on Google</strong><span className="review-stars" aria-hidden="true">★★★★★</span></span><ArrowUpRight size={18} aria-hidden="true" /></a>
       </address>
     </div>
-    <form className="contact-form contact-panel reveal" onSubmit={submit}><div className="contact-panel-head"><h3>Tell us about your idea.</h3><Asterisk className="contact-star" size={48} strokeWidth={1.4} aria-hidden="true" /></div><div className="form-top-row"><label htmlFor="contact-name">Your Name<input id="contact-name" name="name" placeholder="Full name" autoComplete="name" required maxLength={120} /></label><label htmlFor="contact-email">Your Email<input id="contact-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" required maxLength={254} /></label></div><label htmlFor="contact-subject">Subject<input id="contact-subject" name="subject" placeholder="e.g. A new website for my business" required maxLength={160} /></label><div className="form-field"><label htmlFor="contact-brief">Project Brief</label><textarea id="contact-brief" name="brief" placeholder="What would you like to build?" value={brief} onChange={event => setBrief(event.target.value)} required rows={3} maxLength={6000} /></div><div className="form-bottom"><p className="form-note">Your idea. Our next conversation.<br />Opens WhatsApp with your message ready to send.</p><button type="submit" className="button">Send on WhatsApp<span className="button-icon"><MessageCircle size={21} /></span></button></div>{status && <p className="form-status" role="status">{status}</p>}</form>
+    <form className="contact-form contact-panel reveal" onSubmit={submit}><div className="contact-panel-head"><h3>Tell us about your idea.</h3><Asterisk className="contact-star" size={48} strokeWidth={1.4} aria-hidden="true" /></div><div className="form-top-row"><label htmlFor="contact-name">Your Name<input id="contact-name" name="name" placeholder="Full name" autoComplete="name" required maxLength={120} /></label><label htmlFor="contact-email">Your Email<input id="contact-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" required maxLength={254} /></label></div><div className="form-top-row"><label htmlFor="contact-subject">Subject<input id="contact-subject" name="subject" placeholder="e.g. A new website for my business" required maxLength={160} /></label><div className="form-field"><label htmlFor="contact-source">How Did You Find Us?</label>
+      <Select.Root value={source} onValueChange={value => { setSource(value); setSourceError(false); }}>
+        <Select.Trigger id="contact-source" ref={sourceTrigger} className="form-select-trigger" aria-invalid={sourceError || undefined} aria-describedby={sourceError ? "contact-source-error" : undefined}><Select.Value placeholder="Select one" /><Select.Icon className="form-select-icon"><ChevronDown size={16} /></Select.Icon></Select.Trigger>
+        <Select.Portal><Select.Content className="form-select-menu" position="popper" side="bottom" sideOffset={8} avoidCollisions={false}><Select.Viewport>{referralSources.map(item => <Select.Item key={item} value={item} className="form-select-item"><Select.ItemText>{item}</Select.ItemText><Select.ItemIndicator className="form-select-check"><Check size={15} /></Select.ItemIndicator></Select.Item>)}</Select.Viewport></Select.Content></Select.Portal>
+      </Select.Root>
+      {sourceError && <p id="contact-source-error" className="form-error" role="alert">Please choose how you found us.</p>}</div></div><input className="form-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" /><div className="form-field"><label htmlFor="contact-brief">Project Brief</label><textarea id="contact-brief" name="brief" placeholder="What would you like to build?" value={brief} onChange={event => setBrief(event.target.value)} required rows={3} maxLength={6000} /></div><div className="form-bottom"><p className="form-note">Your idea. Our next conversation.<br />Opens WhatsApp with your message ready to send.</p><button type="submit" className="button">Send on WhatsApp<span className="button-icon"><MessageCircle size={21} /></span></button></div>{status && <p className="form-status" role="status">{status}</p>}</form>
   </div></section>;
 }
 // Each has its own static page, generated by scripts/build-pages.mjs.
